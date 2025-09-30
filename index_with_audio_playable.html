@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Avatars — larp123 · tvi1378 · kain764 · reauth764 · kiteINCUR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#000000;
+      --label-color:#e6e6e6;
+      --avatar-size:140px;
+    }
+    html, body {
+      height:100%;
+      margin:0;
+      background:var(--bg);
+      font-family: 'Press Start 2P', monospace;
+    }
+    .stage {
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+    }
+    .row {
+      display:flex;
+      gap:70px;
+      align-items:flex-end;
+    }
+    .person {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      transform: translateY(10px);
+      cursor:pointer;
+    }
+    .label {
+      color:var(--label-color);
+      font-size:12px;
+      margin-bottom:18px;
+      letter-spacing:2px;
+    }
+    .avatar {
+      width:var(--avatar-size);
+      height:var(--avatar-size);
+      border-radius:50%;
+      object-fit:cover;
+      filter: grayscale(100%) contrast(90%);
+      border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s ease;
+    }
+    .avatar:hover { transform: scale(1.05); }
+    .description-box {
+      margin-top:40px;
+      color:var(--label-color);
+      font-size:12px;
+      letter-spacing:1px;
+      text-align:center;
+      max-width:500px;
+      line-height:1.6;
+      min-height:30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="row">
+      <div class="person" onclick="showDescription(this, 'known for being a polldemon and never losing a poll')">
+        <div class="label">larp123</div>
+        <img class="avatar" src="web larp.png" alt="larp avatar" />
+      </div>
+
+      <div class="person" onclick="showDescription(this, 'known for having the best content in com')">
+        <div class="label">tvi1378</div>
+        <img class="avatar" src="web tvi.png" alt="tvi avatar" />
+      </div>
+
+      <div class="person" onclick="showDescription(this, 'known for being owner of 123 and being a com god in general')">
+        <div class="label">kain764</div>
+        <img class="avatar" src="photo_2025-09-30_10-53-11.jpg" alt="kain avatar" />
+      </div>
+
+      <div class="person" onclick="showDescription(this, 'known for being a 764 com god')">
+        <div class="label">reauth764</div>
+        <img class="avatar" src="web reauth.png" alt="reauth avatar" />
+      </div>
+
+      <div class="person" onclick="showDescription(this, 'known for being in incur and having artistic content')">
+        <div class="label">kiteINCUR</div>
+        <img class="avatar" src="web kite.png" alt="kite avatar" />
+      </div>
+    </div>
+
+    <div class="description-box" id="descriptionBox">
+      <!-- text will appear here -->
+    </div>
+  </div>
+
+  <script>
+    let activeElement = null;
+    function showDescription(element, text) {
+      const box = document.getElementById('descriptionBox');
+      if (activeElement === element) {
+        box.innerText = '';
+        activeElement = null;
+      } else {
+        box.innerText = text;
+        activeElement = element;
+      }
+    }
+  </script>
+
+
+<audio autoplay loop>
+  <source src="soft_rain_shortened.mp3" type="audio/mpeg">
+</audio>
+
+
+</body>
+</html>
